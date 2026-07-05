@@ -1,0 +1,68 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; }
+
+  body {
+    background-color: #080812;
+    color: #EEEEFF;
+    font-family: 'Inter', sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection { background: rgba(124, 110, 248, 0.28); }
+
+  ::-webkit-scrollbar { width: 5px; }
+  ::-webkit-scrollbar-track { background: #080812; }
+  ::-webkit-scrollbar-thumb { background: #191930; border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: #3D3B5C; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  }
+}
+
+@layer components {
+  .section-eyebrow {
+    @apply font-mono text-brand text-xs tracking-[0.2em] uppercase mb-3 block;
+  }
+  .section-heading {
+    @apply font-display text-3xl md:text-4xl font-semibold text-ink mb-4;
+  }
+  .card {
+    @apply bg-surface border border-edge rounded-2xl transition-all duration-300;
+  }
+  .badge {
+    @apply font-mono text-[10px] px-2 py-0.5 rounded-full border;
+  }
+  .tech-tag {
+    @apply font-mono text-xs px-2.5 py-1 rounded-lg bg-lift text-sub border border-edge;
+  }
+  .btn-primary {
+    @apply font-display font-medium text-sm px-5 py-2.5 rounded-xl text-white transition-all duration-200 hover:scale-[1.03] hover:brightness-110 active:scale-[0.98];
+    background: linear-gradient(135deg, #7C6EF8, #5B4FCC);
+  }
+  .btn-ghost {
+    @apply font-display font-medium text-sm px-5 py-2.5 rounded-xl text-ink border border-edge bg-surface hover:bg-lift transition-all duration-200;
+  }
+  .gradient-text {
+    background: linear-gradient(135deg, #7C6EF8 0%, #A78BFA 50%, #0EA5E9 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+}
+
+@layer utilities {
+  .grid-bg {
+    background-image: linear-gradient(rgba(124,110,248,1) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(124,110,248,1) 1px, transparent 1px);
+    background-size: 64px 64px;
+    opacity: 0.025;
+  }
+  .noise {
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  }
+}
